@@ -1,18 +1,39 @@
 <!DOCTYPE html>
-<html>
-
-<title>
-    Mr Tendinho
-</title>
+<html lang="pt">
 
 <head>
 
-    <link rel="stylesheet" href="css/estilo.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Mr Tendinho - Designer Grafico, Designer Web, Editor de Video e Ilustrador">
 
+    <title>
+        Mr Tendinho
+    </title>
+
+    <link rel="stylesheet" href="css/estilo.css">
 
 </head>
 
 <body>
+
+    <section class="vinheta">
+
+        <video src="Video/Vinheta.mp4" autoplay muted loop playsinline preload="auto"></video>
+
+        <div class="vinheta-content reveal">
+
+            <h1>
+                Bem-vindo ao meu <span>Portfolio</span>
+            </h1>
+
+            <a href="#casa" class="btn">
+                Explorar
+            </a>
+
+        </div>
+
+    </section>
 
     <header class="header">
 
@@ -20,7 +41,7 @@
             Mr Tendinho
         </a>
 
-        <i class="fa-solid fa-bars"></i>
+        <i class="fa-solid fa-bars" id="menu-icon"></i>
 
         <nav class="navegador">
 
@@ -49,7 +70,7 @@
 
         <div class="casa-img">
 
-            <img src="img/avatar.png" width="400px" height="400px" alt="">
+            <img src="img/capa-africa.jpg" width="400px" height="400px" alt="">
 
         </div>
 
@@ -113,7 +134,7 @@
             Serviços
         </h2>
 
-        <div class="servicos-container">
+        <div class="servicos-container reveal">
             <div class="servicos-caixa">
                 <div class="servicos-info">
 
@@ -222,7 +243,7 @@
             Habilidades
         </h2>
 
-        <div class="container">
+        <div class="container reveal">
 
             <div class="row" id="habilidadesContainer">
                 <div class="bar">
@@ -336,7 +357,7 @@
             </span>
         </h5>
 
-        <div class="linhatempo">
+        <div class="linhatempo reveal">
             <div class="container direito">
                 <div class="content">
                     <div class="tag">
@@ -430,18 +451,46 @@
                 Me
             </span>
         </h2>
-        <form action="">
+        <form action="https://formsubmit.co/guiamaraldg@gmail.com" method="POST" class="reveal">
+
+            <input type="hidden" name="_subject" value="Novo contacto - Portfolio Mr Tendinho">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" style="display:none">
+
             <div class="input-caixa">
 
-                <input type="text" name="name" placeholder="Nome" required>
-                <input type="email" placeholder="Email" required>
-                <input type="number" placeholder="Numero do Telefone" required>
-                <input type="text" placeholder="Assunto" required>
-        
+                <input type="text" name="nome" placeholder="Nome" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="telefone" placeholder="Numero do Telefone">
+
+                <select name="proposito" required>
+
+                    <option value="" disabled selected>
+                        Proposito do contacto...
+                    </option>
+
+                    <option value="Solicitacao de Trabalho">
+                        Solicitacao de Trabalho
+                    </option>
+
+                    <option value="Orcamento">
+                        Orcamento
+                    </option>
+
+                    <option value="Parceria">
+                        Parceria
+                    </option>
+
+                    <option value="Outro">
+                        Outro
+                    </option>
+
+                </select>
+
             </div>
 
-            <textarea name="" id="" cols="30" rows="10" placeholder="Sua Mensagem"></textarea>
-            <input type="submit" value="Enviar Messagem" class="btn"> 
+            <textarea name="descricao" rows="10" placeholder="Pequena descricao do que se pretende" required></textarea>
+            <input type="submit" value="Enviar Mensagem" class="btn">
 
         </form>
     </section>
@@ -470,22 +519,6 @@
             </a> 
 
         </div>
-
-        <ul class="list">
-
-            <li>
-                <a href="casa.html">
-                    Sobre
-                </a>
-            </li>
-
-            <li>
-                <a href="politic.html">
-                    Política de Privacidade
-                </a>
-            </li>
-
-        </ul>
 
         <h4>
 
