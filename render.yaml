@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: portfolio-mrt
-    runtime: static
-    staticPublishPath: .
-    branch: main
-    autoDeploy: true
