@@ -5,11 +5,12 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de Mr Tendinho - Designer Grafico, Designer Web, Editor de Video e Ilustrador">
+    <meta name="description" content="Portfolio de Mr Tendinho - Designer Gráfico, Designer Web, Editor de Vídeo e Ilustrador">
 
-    <title>
-        Mr Tendinho
-    </title>
+    <title>Mr Tendinho - Portfolio</title>
+
+    <!-- Font Awesome 6 (ícones modernos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <link rel="stylesheet" href="css/estilo.css">
 
@@ -17,9 +18,10 @@
 
 <body>
 
+    <!-- VINHETA / INTRODUÇÃO -->
     <section class="vinheta">
 
-        <video src="Video/Vinheta.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <video src="video/Vinheta.mp4" autoplay muted loop playsinline preload="auto"></video>
 
         <div class="vinheta-content reveal">
 
@@ -28,60 +30,51 @@
             </h1>
 
             <a href="#casa" class="btn">
-                Explorar
+                Explorar <i class="fas fa-arrow-right"></i>
             </a>
 
         </div>
 
     </section>
 
+    <!-- CABEÇALHO / NAVEGAÇÃO -->
     <header class="header">
 
         <a href="#" class="logo">
-            Mr Tendinho
+             Mr Tendinho
         </a>
 
-        <i class="fa-solid fa-bars" id="menu-icon"></i>
+        <i class="fas fa-bars" id="menu-icon"></i>
 
         <nav class="navegador">
 
-            <a href="#servicos">
-                Serviços
-            </a>
+            <a href="#casa"><i class="fas fa-home"></i> Início</a>
+            <a href="#servicos"><i class="fas fa-briefcase"></i> Serviços</a>
+            <a href="#trabalhos"><i class="fas fa-images"></i> Trabalhos</a>
+            <a href="#habilidades"><i class="fas fa-code"></i> Habilidades</a>
+            <a href="#videos"><i class="fas fa-video"></i> Vídeos</a>
+            <a href="#educacao"><i class="fas fa-graduation-cap"></i> Educação</a>
+            <a href="#sobre"><i class="fas fa-user"></i> Sobre</a>
+            <a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a>
 
-            <a href="#habilidades">
-                Habilidades
-            </a>
-
-            <a href="#educacao">
-                Educação
-            </a>
-
-            <a href="#contacto">
-                Contacto
-            </a>
-
-            <img src="img/summer.svg" width="30" height="30" id="icon">
+            <img src="img/geral/summer.svg" width="30" height="30" id="icon" alt="Tema">
 
         </nav>
     </header>
 
-    <selection class="casa" id="casa">
+    <!-- SECÇÃO INÍCIO / APRESENTAÇÃO -->
+    <section class="casa" id="casa">
 
         <div class="casa-img">
 
-            <img src="img/capa-africa.jpg" width="400px" height="400px" alt="">
+            <img src="img/geral/capa-africa.jpg" width="400" height="400" alt="Mr Tendinho">
 
         </div>
 
         <div class="casa-content">
 
             <h1>
-
-                Olá, Este é o <span>
-                    Mr Tendinho
-                </span>
-
+                Olá, Este é o <span>Mr Tendinho</span>
             </h1>
 
             <h2 class="tipo-texto">
@@ -89,292 +82,479 @@
             </h2>
 
             <p>
-                Este site, tem como objectivo mostrar a vida artística de Mr Tendinho,
-                <br>Assim, como seus serviços, habilidades, educação, e os meus contactos.
-                <br>Espero que, possam desfrutar o máximo deste site
-                obrigado.
+                Este site tem como objetivo mostrar a vida artística de Mr Tendinho,
+                <br>assim como os seus serviços, habilidades, educação e contactos.
+                <br>Espera-se que possam desfrutar ao máximo deste site.
+                <br>Muito obrigado.
             </p>
-
 
             <div class="social-icon">
 
-                <a href="https://www.instagram.com/mr_tendinho/" target="_blank">
-                    <img src="img/instagram.png" width="30" height="30">
+                <a href="https://www.instagram.com/mr_tendinho/" target="_blank" aria-label="Instagram">
+                    <img src="img/redes/instagram.png" width="28" height="28" alt="Instagram">
                 </a>
 
-                <a href="https://www.youtube.com/channel/UCvl_Izy2XEdECkYYiUVGp_g" target="_blank">
-                    <img src="img/youtube.png" width="30" height="30">
+                <a href="https://www.youtube.com/channel/UCvl_Izy2XEdECkYYiUVGp_g" target="_blank" aria-label="YouTube">
+                    <img src="img/redes/youtube.png" width="28" height="28" alt="YouTube">
                 </a>
 
-                <a href="https://www.facebook.com/profile.php?id=100077992772635">
-                    <img src="img/facebook.png" width="30" height="30">
+                <a href="https://www.facebook.com/profile.php?id=100077992772635" target="_blank" aria-label="Facebook">
+                    <img src="img/redes/facebook.png" width="28" height="28" alt="Facebook">
                 </a>
 
-                <a href="https://www.linkedin.com/in/mr-tendinho-7762a3243/"
-                    target="_blank">
-                    <img src="img/linkedin_circled.svg" width="30" height="30">
-
+                <a href="https://www.linkedin.com/in/mr-tendinho-7762a3243/" target="_blank" aria-label="LinkedIn">
+                    <img src="img/redes/linkedin_circled.svg" width="28" height="28" alt="LinkedIn">
                 </a>
 
-                
+                <a href="https://github.com/mr-tendinho" target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
 
             </div>
 
-            <a href="https://drive.google.com/u/0/uc?id=1qdHVc5Qg0rtNyUOSecqZQXn4kigePR1e&export=download" class="btn">
-                Eu
+            <a href="cv/Meu%20CV%20MRT%202026.pdf" class="btn" target="_blank" rel="noopener" aria-label="Abrir o Currículo em PDF">
+                <i class="fas fa-file-pdf"></i> Currículo
             </a>
 
         </div>
 
-    </selection>
+    </section>
 
+    <!-- SECÇÃO SERVIÇOS -->
     <section class="servico" id="servicos">
 
         <h2 class="heading">
-            Serviços
+            Serviços <span>Profissionais</span>
         </h2>
 
         <div class="servicos-container reveal">
+
             <div class="servicos-caixa">
                 <div class="servicos-info">
-
-                    <h4>
-                        Designer Gráfico
-                    </h4>
-
+                    <div class="servicos-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h4>Designer Gráfico</h4>
                     <p>
-                        Designer Gráfico, de nível avançado com vários anos de experiência.
-                        <br>Neste tantos anos de aprendizado, tive o prazer de aprender a criar 
-                        vários tipos de designs, estes são: Logotipo, Flyer/Banner, Folder,
-                        Cartão de visita, Convites, CV, e etc...
-                        <br>Software usados para a tal prática: Photoshop, Canva, e etc...
+                        Designer Gráfico de nível avançado com vários anos de experiência.
+                        Especializado na criação de Logotipos, Flyers, Banners, Folders,
+                        Cartões de Visita, Convites e Currículos.
                     </p>
-
+                    <p class="servicos-softwares">
+                        <i class="fas fa-tools"></i> <strong>Softwares:</strong> Photoshop, Illustrator, InDesign
+                    </p>
                 </div>
             </div>
 
             <div class="servicos-caixa">
                 <div class="servicos-info">
-
-                    <h4>
-                        Designer Web
-                    </h4>
-
+                    <div class="servicos-icon"><i class="fas fa-code"></i></div>
+                    <h4>Designer Web</h4>
                     <p>
-                        Designer Web, de nível intermédio com vários anos de experiência.
-                        <br>Levo uma melhor prática em linguagens de paginação, isso é o HTML e o CSS.
-                        <br>Software usados de forma direta, ou indireta para a tal prática: Photoshop, Visual Studio Code, Figma, Canva, e etc...
+                        Designer Web de nível intermédio com experiência em criação de sites
+                        responsivos e interfaces modernas. Domínio em HTML5, CSS3, JavaScript
+                        e boas práticas de UX/UI.
                     </p>
-
+                    <p class="servicos-softwares">
+                        <i class="fas fa-tools"></i> <strong>Softwares:</strong> VS Code, Figma, Photoshop
+                    </p>
                 </div>
             </div>
 
             <div class="servicos-caixa">
                 <div class="servicos-info">
-
-                    <h4>
-                        Editor de Vídeo
-                    </h4>
-
+                    <div class="servicos-icon"><i class="fas fa-film"></i></div>
+                    <h4>Editor de Vídeo</h4>
                     <p>
-                        Editor de Vídeo, de nível intermédio com vários anos de experiência.
-                        <br>Software usados para a tal prática: After_Effect, Canva, Movavi_Video_Editor, Canva, e etc...
+                        Editor de Vídeo de nível intermédio com experiência em edição,
+                        efeitos visuais e pós-produção. Criação de conteúdos para redes
+                        sociais, institucionais e eventos.
                     </p>
-
+                    <p class="servicos-softwares">
+                        <i class="fas fa-tools"></i> <strong>Softwares:</strong> After Effects, Premiere Pro, DaVinci Resolve
+                    </p>
                 </div>
             </div>
 
             <div class="servicos-caixa">
                 <div class="servicos-info">
-
-                    <h4>
-                        Ilustrador
-                    </h4>
-
+                    <div class="servicos-icon"><i class="fas fa-draw-polygon"></i></div>
+                    <h4>Ilustrador</h4>
                     <p>
-                        Ilustrador, de nível avançado com vários anos de experiência.
-                        <br>Levo uma melhor prática, em ilustrações como: Cartoon, Anime, Realistas, e etc.
-                        <br>Software usados para a tal prática: After_Effect, Canva, Movavi_Video_Editor, Canva, e etc...
+                        Ilustrador de nível avançado com especialização em estilos variados:
+                        Cartoon, Anime, Realista e Ilustração Digital. Criação de artes
+                        personalizadas para projetos editoriais e publicitários.
                     </p>
-
-                </div>
-            </div>
-
-            <div class="servicos-caixa">
-                <div class="servicos-info">
-
-                    <h4>
-                        Gamer
-                    </h4>
-
-                    <p>
-                        Gamer, de nível avançado com vários anos de experiência.
-                        <br>Desde a minha infância que, venho tendo contacto com diversos jogos.
-                        <br>Plataformas usados para a tal prática: Playstation, PC, Mobile, Xbox, e etc...
+                    <p class="servicos-softwares">
+                        <i class="fas fa-tools"></i> <strong>Softwares:</strong> Illustrator, Photoshop, Procreate
                     </p>
-
-                </div>
-            </div>
-
-            <div class="servicos-caixa">
-                <div class="servicos-info">
-
-                    <h4>
-                        Nerd
-                    </h4>
-
-                    <p>
-                        Nerd, de nível avançado com vários anos de experiência.
-                        <br>Desde ja, cresci em ambientes que, amam assuntos diversificados,
-                        da cultura Pop, ficções ciêntificas, tecnologias, e outras mais coisas
-                        com isso, desenvolvi uma mente muito forte para defender este título.
-                
-                    </p>
-
                 </div>
             </div>
 
         </div>
     </section>
 
+    <!-- SECÇÃO TRABALHOS (GALERIA DE IMAGENS) -->
+    <section class="trabalhos" id="trabalhos">
+
+        <h2 class="heading">
+            Meus <span>Trabalhos</span>
+        </h2>
+
+        <div class="carrossel reveal" data-carrossel>
+
+            <button class="carrossel-btn anterior" type="button" aria-label="Trabalhos anteriores">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="carrossel-trilho" tabindex="0" aria-label="Galeria de trabalhos - use as setas do teclado ou arraste">
+
+                <!-- PARA ADICIONAR MAIS TRABALHOS: duplica um bloco <figure class="trabalho-cartao" role="button" tabindex="0">,
+                     coloca a imagem em img/Galeria/ e altera o src, o alt, o titulo e a categoria -->
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/AutoCulpa-capa.png" alt="Auto-Culpa - Design Gráfico" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Design Gráfico</span>
+                    </div>
+                    <figcaption>
+                        <h3>Auto-Culpa</h3>
+                        <p>Capa promocional criada para o projeto Auto-Culpa</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao centro" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/Capa%20Superman%202025.png" alt="Superman 2025 - Design Gráfico" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Design Gráfico</span>
+                    </div>
+                    <figcaption>
+                        <h3>Superman 2025</h3>
+                        <p>Capa promocional para o filme Superman 2025</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/Capa-Homem-Aranha.png" alt="Homem-Aranha - Ilustração Digital" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
+                    </div>
+                    <figcaption>
+                        <h3>Homem-Aranha</h3>
+                        <p>Capa ilustrada de super-herói em estilo digital</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/Cara-de-Barro-capa-2k26.jpg" alt="Cara de Barro - Design Gráfico" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Design Gráfico</span>
+                    </div>
+                    <figcaption>
+                        <h3>Cara de Barro</h3>
+                        <p>Capa oficial da edição especial 2k26</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/Doomsday-Capa-MRT.png" alt="Doomsday - Ilustração Digital" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
+                    </div>
+                    <figcaption>
+                        <h3>Doomsday</h3>
+                        <p>Capa temática de blockbuster com tratamento de cor</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/GTA-6-Capa-Africa.png" alt="GTA 6 - África - Ilustração Digital" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
+                    </div>
+                    <figcaption>
+                        <h3>GTA 6 - África</h3>
+                        <p>Capa conceito para o universo GTA 6 em África</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/Ilustracao%20MRT.jpg" alt="Ilustração MRT - Ilustração Digital" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
+                    </div>
+                    <figcaption>
+                        <h3>Ilustração MRT</h3>
+                        <p>Ilustração autoral de assinatura pessoal</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/MRT-Pantera.png" alt="Pantera - Ilustração Digital" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
+                    </div>
+                    <figcaption>
+                        <h3>Pantera</h3>
+                        <p>Arte de personagem em estilo cartoon e realista</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/Trek-to-Yomi-Mr-Tendinho.png" alt="Trek to Yomi - Ilustração Digital" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
+                    </div>
+                    <figcaption>
+                        <h3>Trek to Yomi</h3>
+                        <p>Capa inspirada no universo cinematográfico de Trek to Yomi</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="trabalho-cartao" role="button" tabindex="0">
+                    <div class="trabalho-img">
+                        <img src="img/Galeria/Yri-Solo.jpg" alt="Yri Solo - Ilustração Digital" loading="lazy" decoding="async">
+                        <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
+                    </div>
+                    <figcaption>
+                        <h3>Yri Solo</h3>
+                        <p>Retrato ilustrado de personagem original</p>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <button class="carrossel-btn seguinte" type="button" aria-label="Trabalhos seguintes">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SECÇÃO HABILIDADES -->
     <section class="habilidades" id="habilidades">
 
         <h2 class="heading">
-            Habilidades
+            Minhas <span>Habilidades</span>
         </h2>
 
         <div class="container reveal">
 
             <div class="row" id="habilidadesContainer">
+
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/photoshop.png" width="40" height="40" />
-                        <span>
-                            Photoshop
-                        </span>
+                        <img src="img/habilidades/photoshop.png" width="40" height="40" alt="Photoshop">
+                        <span>Photoshop</span>
                     </div>
-
                 </div>
 
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/after-effects.png" width="40" height="40" />
-                        <span>
-                            After Effect
-                        </span>
+                        <i class="fas fa-bezier-curve"></i>
+                        <span>Illustrator</span>
                     </div>
-
                 </div>
 
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/figma.svg" width="40" height="40" />
-                        <span>
-                            Figma
-                        </span>
+                        <img src="img/habilidades/after-effects.png" width="40" height="40" alt="After Effects">
+                        <span>After Effects</span>
                     </div>
-
                 </div>
 
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/visual_studio_code_2019.svg" width="40" height="40" />
-                        <span>
-                            Visual Studio Code
-                        </span>
+                        <img src="img/habilidades/figma.svg" width="40" height="40" alt="Figma">
+                        <span>Figma</span>
                     </div>
-
                 </div>
 
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/canva.svg" width="40" height="40" />
-                        <span>
-                            Canva
-                        </span>
+                        <i class="fab fa-html5"></i>
+                        <span>HTML5</span>
                     </div>
-
                 </div>
 
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/paint-tool-sai.png" width="40" height="40" />
-                        <span>
-                            Paintool Sai
-                        </span>
+                        <i class="fab fa-css3-alt"></i>
+                        <span>CSS3</span>
                     </div>
-
                 </div>
 
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/piskel.png" width="40" height="40" />
-                        <span>
-                            Piskel
-                        </span>
+                        <i class="fab fa-js"></i>
+                        <span>JavaScript</span>
                     </div>
-
                 </div>
 
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/virtual-dj.png" width="40" height="40" />
-                        <span>
-                            Virtual Dj
-                        </span>
+                        <img src="img/habilidades/visual_studio_code_2019.svg" width="40" height="40" alt="VS Code">
+                        <span>VS Code</span>
                     </div>
-
                 </div>
 
                 <div class="bar">
-
                     <div class="info">
-                        <img src="img/movavi-editor.webp" width="40" height="40" />
-                        <span>
-                            Movavi Editor 
-                        </span>
+                        <i class="fab fa-git-alt"></i>
+                        <span>Git</span>
                     </div>
+                </div>
 
+                <div class="bar">
+                    <div class="info">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <div class="info">
+                        <img src="img/habilidades/paint-tool-sai.png" width="40" height="40" alt="PaintTool SAI">
+                        <span>PaintTool SAI</span>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <div class="info">
+                        <img src="img/habilidades/piskel.png" width="40" height="40" alt="Piskel">
+                        <span>Piskel</span>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <div class="info">
+                        <img src="img/habilidades/virtual-dj.png" width="40" height="40" alt="Virtual DJ">
+                        <span>Virtual DJ</span>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <div class="info">
+                        <img src="img/habilidades/movavi-editor.webp" width="40" height="40" alt="Movavi Editor">
+                        <span>Movavi Editor</span>
+                    </div>
                 </div>
 
             </div>
         </div>
     </section>
 
+    <!-- SECÇÃO VÍDEOS -->
+    <section class="videos" id="videos">
+
+        <h2 class="heading">
+            Meus <span>Vídeos</span>
+        </h2>
+
+        <div class="carrossel reveal" data-carrossel>
+
+            <button class="carrossel-btn anterior" type="button" aria-label="Vídeos anteriores">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="carrossel-trilho" tabindex="0" aria-label="Galeria de vídeos - use as setas do teclado ou arraste">
+
+                <!-- PARA ADICIONAR MAIS VÍDEOS: duplica um bloco <figure class="video-cartao" role="button" tabindex="0">,
+                     coloca o ficheiro em video/Galeria/ e altera o src do <video>, o titulo e a categoria -->
+                <figure class="video-cartao" role="button" tabindex="0">
+                    <div class="video-frame">
+                        <video src="video/Galeria/Abertura%20MRT%20Afro.mp4" playsinline preload="metadata"></video>
+                        <span class="video-ampliar" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <figcaption>
+                        <h3>Abertura MRT Afro</h3>
+                        <p>Motion Graphics · After Effects</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="video-cartao centro" role="button" tabindex="0">
+                    <div class="video-frame">
+                        <video src="video/Galeria/Abertura%20MRT%20Gamer_1.mp4" playsinline preload="metadata"></video>
+                        <span class="video-ampliar" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <figcaption>
+                        <h3>Abertura Gamer</h3>
+                        <p>Motion Graphics · After Effects</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="video-cartao" role="button" tabindex="0">
+                    <div class="video-frame">
+                        <video src="video/Galeria/GTA%20Motion%20Trailer%20MRT.mp4" playsinline preload="metadata"></video>
+                        <span class="video-ampliar" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <figcaption>
+                        <h3>GTA Motion Trailer</h3>
+                        <p>Edição de Vídeo · Motion</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="video-cartao" role="button" tabindex="0">
+                    <div class="video-frame">
+                        <video src="video/Galeria/MRT%20Abertura%20DC~1.mp4" playsinline preload="metadata"></video>
+                        <span class="video-ampliar" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <figcaption>
+                        <h3>Abertura DC</h3>
+                        <p>Motion Graphics · After Effects</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="video-cartao" role="button" tabindex="0">
+                    <div class="video-frame">
+                        <video src="video/Galeria/MRT%20Stranger%20Things%20Abertura.mp4" playsinline preload="metadata"></video>
+                        <span class="video-ampliar" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <figcaption>
+                        <h3>Stranger Things</h3>
+                        <p>Abertura · Efeitos Visuais</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="video-cartao" role="button" tabindex="0">
+                    <div class="video-frame">
+                        <video src="video/Galeria/The%20Penguin.mp4" playsinline preload="metadata"></video>
+                        <span class="video-ampliar" aria-hidden="true"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <figcaption>
+                        <h3>The Penguin</h3>
+                        <p>Edição de Vídeo · VFX</p>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <button class="carrossel-btn seguinte" type="button" aria-label="Vídeos seguintes">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SECÇÃO EDUCAÇÃO -->
     <section class="educacao" id="educacao">
 
-        <h5 class="heading">
-            Minha <span>
-                Educação
-            </span>
-        </h5>
+        <h2 class="heading">
+            Minha <span>Educação</span>
+        </h2>
 
         <div class="linhatempo reveal">
+
             <div class="container direito">
                 <div class="content">
                     <div class="tag">
-                        <h2>
-                            Universidade
-                        </h2>
+                        <h2><i class="fas fa-university"></i> Universidade</h2>
                     </div>
-
                     <div class="decs">
-
                         <p>
-                            Nome: ISPTEC
-                            <br>País: Angola
-                            <br>Província: Luanda
-                            <br>Cidade: Talatona
+                            <strong>Nome:</strong> ISPTEC<br>
+                            <strong>País:</strong> Angola<br>
+                            <strong>Província:</strong> Luanda<br>
+                            <strong>Cidade:</strong> Talatona<br>
+                            <strong>Curso:</strong> Engenharia Informática
                         </p>
-
                     </div>
                 </div>
             </div>
@@ -382,20 +562,15 @@
             <div class="container esquerda">
                 <div class="content">
                     <div class="tag">
-                        <h2>
-                            II Ciclo
-                        </h2>
+                        <h2><i class="fas fa-school"></i> II Ciclo</h2>
                     </div>
-
                     <div class="decs">
-
                         <p>
-                            Nome: Eiffel Ndalatando
-                            <br>País: Angola
-                            <br>Província: Kwanza-Norte
-                            <br>Cidade: Ndalatando
+                            <strong>Nome:</strong> Eiffel Ndalatando<br>
+                            <strong>País:</strong> Angola<br>
+                            <strong>Província:</strong> Kwanza-Norte<br>
+                            <strong>Cidade:</strong> Ndalatando
                         </p>
-
                     </div>
                 </div>
             </div>
@@ -403,20 +578,15 @@
             <div class="container direito">
                 <div class="content">
                     <div class="tag">
-                        <h2>
-                            I Ciclo
-                        </h2>
+                        <h2><i class="fas fa-book"></i> I Ciclo</h2>
                     </div>
-
                     <div class="decs">
-
                         <p>
-                            Nome: Samora Moises Marchel
-                            <br>País: Angola
-                            <br>Província: Kwanza-Norte
-                            <br>Cidade: Ndalatando
+                            <strong>Nome:</strong> Samora Moisés Machel<br>
+                            <strong>País:</strong> Angola<br>
+                            <strong>Província:</strong> Kwanza-Norte<br>
+                            <strong>Cidade:</strong> Ndalatando
                         </p>
-
                     </div>
                 </div>
             </div>
@@ -424,20 +594,15 @@
             <div class="container esquerda">
                 <div class="content">
                     <div class="tag">
-                        <h2>
-                            Ensino de Base
-                        </h2>
+                        <h2><i class="fas fa-child"></i> Ensino de Base</h2>
                     </div>
-
                     <div class="decs">
-
                         <p>
-                            Nome: 211
-                            <br>País: Angola
-                            <br>Província: Kwanza-Norte
-                            <br>Cidade: Ndalatando
+                            <strong>Nome:</strong> Escola 211<br>
+                            <strong>País:</strong> Angola<br>
+                            <strong>Província:</strong> Kwanza-Norte<br>
+                            <strong>Cidade:</strong> Ndalatando
                         </p>
-
                     </div>
                 </div>
             </div>
@@ -445,108 +610,196 @@
         </div>
     </section>
 
-    <section class="contacto" id="contacto">
+    <!-- SECÇÃO SOBRE -->
+    <section class="sobre" id="sobre">
+
         <h2 class="heading">
-            Contacta - <span>
-                Me
-            </span>
+            Sobre <span>Mr Tendinho</span>
         </h2>
-        <form action="https://formsubmit.co/guiamaraldg@gmail.com" method="POST" class="reveal">
 
-            <input type="hidden" name="_subject" value="Novo contacto - Portfolio Mr Tendinho">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="text" name="_honey" style="display:none">
+        <div class="sobre-container reveal">
 
-            <div class="input-caixa">
+            <div class="sobre-content">
 
-                <input type="text" name="nome" placeholder="Nome" required>
-                <input type="email" name="email" placeholder="Email" required>
-                <input type="tel" name="telefone" placeholder="Numero do Telefone">
+                <p>
+                    <i class="fas fa-quote-left" style="color: var(--main-color); font-size: 2rem; margin-right: 1rem;"></i>
+                    Mr Tendinho é um artista multifacetado com uma paixão profunda pela criatividade e inovação.
+                    Desde jovem, demonstrou interesse por diversas áreas artísticas, incluindo design gráfico,
+                    ilustração, edição de vídeo e design web. Com vários anos de experiência, desenvolveu
+                    habilidades sólidas que lhe permitem criar projetos únicos e de alta qualidade.
+                </p>
 
-                <select name="proposito" required>
+                <p>
+                    <i class="fas fa-rocket" style="color: var(--main-color); margin-right: 1rem;"></i>
+                    Além das suas competências técnicas, Mr Tendinho é também um ávido gamer e entusiasta da cultura pop,
+                    o que influencia diretamente o seu estilo criativo e a sua abordagem inovadora aos projetos.
+                    A sua versatilidade e capacidade de adaptação tornam-no um profissional completo e dedicado.
+                </p>
 
-                    <option value="" disabled selected>
-                        Proposito do contacto...
-                    </option>
+                <p>
+                    <i class="fas fa-star" style="color: var(--main-color); margin-right: 1rem;"></i>
+                    Atualmente, Mr Tendinho trabalha como freelancer, oferecendo os seus serviços a clientes
+                    que procuram designs personalizados, edição de vídeo profissional e muito mais.
+                    A sua missão é transformar ideias em realidade visual, sempre com criatividade e excelência.
+                </p>
 
-                    <option value="Solicitacao de Trabalho">
-                        Solicitacao de Trabalho
-                    </option>
-
-                    <option value="Orcamento">
-                        Orcamento
-                    </option>
-
-                    <option value="Parceria">
-                        Parceria
-                    </option>
-
-                    <option value="Outro">
-                        Outro
-                    </option>
-
-                </select>
+                <div class="sobre-interesses">
+                    <span class="interesse-tag"><i class="fas fa-palette"></i> Design Gráfico</span>
+                    <span class="interesse-tag"><i class="fas fa-laptop-code"></i> Design Web</span>
+                    <span class="interesse-tag"><i class="fas fa-video"></i> Edição de Vídeo</span>
+                    <span class="interesse-tag"><i class="fas fa-pencil-alt"></i> Ilustração</span>
+                    <span class="interesse-tag"><i class="fas fa-gamepad"></i> Gamer</span>
+                    <span class="interesse-tag"><i class="fas fa-film"></i> Cultura Pop</span>
+                </div>
 
             </div>
 
-            <textarea name="descricao" rows="10" placeholder="Pequena descricao do que se pretende" required></textarea>
-            <input type="submit" value="Enviar Mensagem" class="btn">
+        </div>
 
-        </form>
     </section>
 
+    <!-- SECÇÃO CONTACTO -->
+    <section class="contacto" id="contacto">
+        <h2 class="heading">
+            Contacta - <span>Me</span>
+        </h2>
+
+        <div class="contacto-container reveal">
+
+            <div class="contacto-info">
+                <p>
+                    <i class="fas fa-handshake" style="color: var(--main-color); font-size: 2rem; margin-right: 1rem;"></i>
+                    Mr Tendinho está disponível para projetos freelance nas áreas de design gráfico,
+                    design web, edição de vídeo e ilustração. Para orçamentos ou colaborações,
+                    utilize os contactos abaixo.
+                </p>
+                <p class="contacto-destaque">
+                    <i class="fas fa-globe-americas"></i> Disponível para projetos em todo o mundo
+                </p>
+            </div>
+
+            <div class="contacto-botoes">
+
+                <a href="https://api.whatsapp.com/send?phone=244951633727&text=Olá%20Mr%20Tendinho%2C%20vim%20pelo%20seu%20portfólio%20e%20gostaria%20de%20solicitar%20os%20seus%20serviços." 
+                   target="_blank" 
+                   class="btn whatsapp-btn">
+                    <img src="img/redes/whatsapp.png" width="24" height="24" alt="WhatsApp">
+                    WhatsApp
+                </a>
+
+                <a href="mailto:guiamaraldg@gmail.com?subject=Orçamento%20-%20Portfolio%20Mr%20Tendinho&body=Olá%20Mr%20Tendinho%2C%20vim%20pelo%20seu%20portfólio%20e%20gostaria%20de%20solicitar%20um%20orçamento%20para..." 
+                   class="btn email-btn">
+                    <i class="fas fa-envelope"></i>
+                    Email
+                </a>
+
+            </div>
+
+            <div class="contacto-redes">
+                <p>Ou siga-me nas redes sociais:</p>
+                <div class="social-icon">
+                    <a href="https://www.instagram.com/mr_tendinho/" target="_blank" aria-label="Instagram">
+                        <img src="img/redes/instagram.png" width="28" height="28" alt="Instagram">
+                    </a>
+                    <a href="https://www.youtube.com/channel/UCvl_Izy2XEdECkYYiUVGp_g" target="_blank" aria-label="YouTube">
+                        <img src="img/redes/youtube.png" width="28" height="28" alt="YouTube">
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=100077992772635" target="_blank" aria-label="Facebook">
+                        <img src="img/redes/facebook.png" width="28" height="28" alt="Facebook">
+                    </a>
+                    <a href="https://www.linkedin.com/in/mr-tendinho-7762a3243/" target="_blank" aria-label="LinkedIn">
+                        <img src="img/redes/linkedin_circled.svg" width="28" height="28" alt="LinkedIn">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
     <footer class="footer">
         <div class="social">
 
-            <a href="https://www.instagram.com/mr_tendinho/"><i class="fa-brands fa-square-instagram"></i>
-                <img src="img/instagram-circle.png" width="40" height="40">
+            <a href="https://www.instagram.com/mr_tendinho/" target="_blank" aria-label="Instagram">
+                <img src="img/redes/instagram-circle.png" width="40" height="40" alt="Instagram">
             </a>
 
-            <a href="https://www.facebook.com/profile.php?id=100077992772635"><i class="fa-brands fa-facebook"></i>
-                <img src="img/facebook-circle.png" width="40" height="40">
-            </a> 
+            <a href="https://www.facebook.com/profile.php?id=100077992772635" target="_blank" aria-label="Facebook">
+                <img src="img/redes/facebook-circle.png" width="40" height="40" alt="Facebook">
+            </a>
 
-            <a href="https://api.whatsapp.com/send?phone=244940913712&text=Saudações%2C%20Mr_Tendinho,%20vim%20com%20o%20intuito%20de:"><i class="fa-brands fa-whatsapp"></i>
-                <img src="img/whatsapp.png" width="40" height="40">
-            </a> 
+            <a href="https://api.whatsapp.com/send?phone=244951633727&text=Olá%20Mr%20Tendinho%2C%20vim%20pelo%20seu%20portfólio%20e%20gostaria%20de%20solicitar%20os%20seus%20serviços." 
+               target="_blank" 
+               aria-label="WhatsApp">
+                <img src="img/redes/whatsapp.png" width="40" height="40" alt="WhatsApp">
+            </a>
 
-            <a href="https://t.me/+anvjdJXV6wxlMGM0"><i class="fa-brands fa-telegram"></i>
-                <img src="img/telegram_app.svg" width="40" height="40">
-            </a> 
+            <a href="https://t.me/+anvjdJXV6wxlMGM0" target="_blank" aria-label="Telegram">
+                <img src="img/redes/telegram_app.svg" width="40" height="40" alt="Telegram">
+            </a>
 
-            <a href="https://kambadyami.net/mr_tendinho"><i class="fa-brands fa-kambadyami"></i>
-                <img src="img/kamba-dyami.png"  width="40" height="40"> 
-            </a> 
+            <a href="https://kambadyami.net/mr_tendinho" target="_blank" aria-label="Kamba Dyami">
+                <img src="img/redes/kamba-dyami.png" width="40" height="40" alt="Kamba Dyami">
+            </a>
+
+            <a href="https://github.com/mr-tendinho" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
 
         </div>
 
-        <h4>
-
-            <address style="color: white">
-                <blockquote class="center">
-                    <img src="img/walking.gif" width="30" height="30">
-                    2026
-    
+        <div class="footer-info">
+            <address>
+                <blockquote>
+                    <img src="img/geral/walking.gif" width="30" height="30" alt="Walking">
+                    &copy; 2026 Mr Tendinho - Todos os direitos reservados
                 </blockquote>
-    
             </address>
-        </h4>
+        </div>
 
     </footer>
 
-   
-    <script >
+    <!-- LIGHTBOX: AMPLIAR IMAGENS E VÍDEOS -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+
+        <div class="lightbox-fundo" data-fechar></div>
+
+        <div class="lightbox-conteudo" role="dialog" aria-modal="true" aria-label="Visualizador de mídia">
+
+            <button class="lightbox-fechar" type="button" aria-label="Fechar">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="lightbox-media">
+                <img class="lightbox-imagem" src="" alt="" hidden>
+                <video class="lightbox-video" controls playsinline preload="metadata" hidden></video>
+                <button class="lightbox-play escondido" type="button" aria-label="Reproduzir vídeo">
+                    <i class="fas fa-play"></i>
+                </button>
+            </div>
+
+            <div class="lightbox-info">
+                <h3></h3>
+                <p></p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
 
         var icon = document.getElementById("icon");
 
         icon.onclick = function () {
 
-            document.body.classList.toggle ("tema-branco");
+            document.body.classList.toggle("tema-branco");
 
-            if(document.body.classList.contains("tema-branco")){
-                icon.src = "img/moon.svg";
-            }else{
-                icon.src = "img/summer.svg";
+            if (document.body.classList.contains("tema-branco")) {
+                icon.src = "img/geral/moon.svg";
+            } else {
+                icon.src = "img/geral/summer.svg";
             }
         }
 
@@ -555,6 +808,5 @@
     <script src="js/script.js"></script>
 
 </body>
-
 
 </html>
