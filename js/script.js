@@ -1,26 +1,46 @@
-// ===== MENU MOBILE =====
-let menuIcon = document.querySelector('#menu-icon');
-let navbar = document.querySelector('.navegador');
+// ===== MENU (mobile e nav recolhida) =====
+const menuIcon = document.querySelector('#menu-icon');
+const navbar = document.querySelector('.navegador');
+const iconeMenu = menuIcon ? menuIcon.querySelector('i') : null;
+
+const alternarMenu = abrir => {
+    if (!navbar || !menuIcon) return;
+
+    const activo = typeof abrir === 'boolean'
+        ? abrir
+        : !navbar.classList.contains('active');
+
+    navbar.classList.toggle('active', activo);
+    menuIcon.setAttribute('aria-expanded', String(activo));
+
+    if (iconeMenu) {
+        iconeMenu.classList.toggle('fa-times', activo);
+        iconeMenu.classList.toggle('fa-bars', !activo);
+    }
+};
 
 if (menuIcon) {
-    menuIcon.addEventListener('click', () => {
-        navbar.classList.toggle('active');
-        menuIcon.classList.toggle('fa-times');
-    });
+    menuIcon.addEventListener('click', () => alternarMenu());
 }
+
+// fechar ao clicar fora do menu
+document.addEventListener('click', e => {
+    if (!navbar || !navbar.classList.contains('active')) return;
+    if (navbar.contains(e.target)) return;
+    if (menuIcon && menuIcon.contains(e.target)) return;
+    alternarMenu(false);
+});
+
+// fechar com a tecla Escape
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') alternarMenu(false);
+});
 
 // ===== FECHAR MENU AO CLICAR NUM LINK =====
 const navLinks = document.querySelectorAll('.navegador a');
 
 navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        if (navbar) {
-            navbar.classList.remove('active');
-            if (menuIcon) {
-                menuIcon.classList.remove('fa-times');
-            }
-        }
-    });
+    link.addEventListener('click', () => alternarMenu(false));
 });
 
 // ===== DESTACAR LINK ATIVO AO SCROLL =====
@@ -48,13 +68,12 @@ window.addEventListener('scroll', () => {
 
 // ===== FECHAR MENU AO REDIMENSIONAR =====
 window.addEventListener('resize', () => {
+    // só fecha se a largura voltar a comportar os links em linha
+    if (window.innerWidth > 995 && document.querySelector('.header').classList.contains('nav-recolhida')) {
+        return;
+    }
     if (window.innerWidth > 995) {
-        if (navbar) {
-            navbar.classList.remove('active');
-        }
-        if (menuIcon) {
-            menuIcon.classList.remove('fa-times');
-        }
+        alternarMenu(false);
     }
 });
 
@@ -96,29 +115,63 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// ===== CONTROLO DO TEMA (CLARO/ESCURO) =====
-document.addEventListener('DOMContentLoaded', () => {
-    const savedTheme = localStorage.getItem('theme');
-    const icon = document.getElementById('icon');
-    
-    if (savedTheme === 'light') {
-        document.body.classList.add('tema-branco');
-        if (icon) {
-            icon.src = 'img/geral/moon.svg';
-        }
-    } else {
-        if (icon) {
-            icon.src = 'img/geral/summer.svg';
-        }
-    }
-});
+// ===== CONTROLO DO TEMA (CLARO/ESCURO) COM ONDA QUE ESPALHA =====
+const iconTema = document.getElementById('icon');
 
-// Salvar preferência de tema
-const themeIcon = document.getElementById('icon');
-if (themeIcon) {
-    themeIcon.addEventListener('click', function() {
-        const isLight = document.body.classList.contains('tema-branco');
-        localStorage.setItem('theme', isLight ? 'dark' : 'light');
+const aplicarTema = claro => {
+    document.body.classList.toggle('tema-branco', claro);
+    if (iconTema) {
+        iconTema.src = claro ? 'img/geral/moon.svg' : 'img/geral/summer.svg';
+        iconTema.alt = claro ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
+    }
+    try {
+        localStorage.setItem('theme', claro ? 'light' : 'dark');
+    } catch (erro) { /* armazenamento indisponível */ }
+};
+
+// aplica a preferência guardada o mais cedo possível (evita "flash" do tema errado)
+(() => {
+    let salvo = null;
+    try { salvo = localStorage.getItem('theme'); } catch (erro) { /* sem armazenamento */ }
+    const claro = salvo === 'light';
+    document.body.classList.toggle('tema-branco', claro);
+    if (iconTema) iconTema.src = claro ? 'img/geral/moon.svg' : 'img/geral/summer.svg';
+})();
+
+const espalharTema = (x, y) => {
+    const alvoClaro = !document.body.classList.contains('tema-branco');
+    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduzirMovimento) {
+        aplicarTema(alvoClaro);
+        return;
+    }
+
+    const onda = document.createElement('div');
+    onda.className = 'tema-onda';
+    onda.style.setProperty('--x', x + 'px');
+    onda.style.setProperty('--y', y + 'px');
+    onda.style.background = alvoClaro ? 'var(--cor-clara)' : 'var(--cor-escura)';
+    document.body.appendChild(onda);
+
+    requestAnimationFrame(() => onda.classList.add('a-expandir'));
+
+    let concluido = false;
+    const concluir = () => {
+        if (concluido) return;
+        concluido = true;
+        aplicarTema(alvoClaro);
+        onda.remove();
+    };
+
+    onda.addEventListener('animationend', concluir);
+    window.setTimeout(concluir, 1000); // rede de segurança
+};
+
+if (iconTema) {
+    iconTema.addEventListener('click', () => {
+        const r = iconTema.getBoundingClientRect();
+        espalharTema(r.left + r.width / 2, r.top + r.height / 2);
     });
 }
 
@@ -354,6 +407,335 @@ if (lightbox) {
         if (e.key === 'Escape') fecharLightbox();
     });
 }
+
+// =====================================================================
+// EFEITOS VISUAIS
+// =====================================================================
+
+// ===== 1. NAV QUE SE RECOLHE AO DESCER =====
+(() => {
+    const header = document.querySelector('.header');
+    if (!header) return;
+
+    let estavaRecolhida = null;
+
+    const actualizar = () => {
+        const recolhida = window.scrollY > 160;
+        if (recolhida === estavaRecolhida) return;
+        estavaRecolhida = recolhida;
+        header.classList.toggle('nav-recolhida', recolhida);
+
+        // ao voltar ao topo os links voltam a ficar em linha
+        if (!recolhida) alternarMenu(false);
+    };
+
+    window.addEventListener('scroll', actualizar, { passive: true });
+    actualizar();
+})();
+
+// ===== 2. CARTÕES DE SERVIÇOS: NÚMERO QUE GIRA + TEXTOS ENCRIPTADOS =====
+(() => {
+    const contentor = document.querySelector('.servicos-container');
+    const caixas = Array.from(document.querySelectorAll('.servicos-caixa'));
+    if (!contentor || !caixas.length) return;
+
+    const SET = '#@$%&*+=<>?/\\|[]{}0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const registos = new Map();
+
+    const guardarTextos = caixa => {
+        if (registos.has(caixa)) return registos.get(caixa);
+
+        const nos = [];
+        const filtro = {
+            acceptNode: nó => (nó.parentElement && nó.parentElement.closest('.servico-numero'))
+                ? NodeFilter.FILTER_REJECT
+                : NodeFilter.FILTER_ACCEPT
+        };
+        const caminhador = document.createTreeWalker(caixa, NodeFilter.SHOW_TEXT, filtro);
+        let nó;
+
+        while ((nó = caminhador.nextNode())) {
+            if (nó.nodeValue.trim()) nos.push({ nó, original: nó.nodeValue });
+        }
+
+        registos.set(caixa, nos);
+        return nos;
+    };
+
+    const pararCifra = caixa => {
+        if (caixa._intervalo) { clearInterval(caixa._intervalo); caixa._intervalo = null; }
+        if (caixa._raf) { cancelAnimationFrame(caixa._raf); caixa._raf = null; }
+    };
+
+    const caracterAleatorio = () => SET[(Math.random() * SET.length) | 0];
+
+    const cifrar = caixa => {
+        const nos = guardarTextos(caixa);
+        pararCifra(caixa);
+        if (!nos.length) return;
+
+        const desenhar = () => {
+            nos.forEach(({ nó, original }) => {
+                let s = '';
+                for (let i = 0; i < original.length; i++) {
+                    const c = original[i];
+                    s += (c === ' ' || c === '\n' || c === '\t') ? c : caracterAleatorio();
+                }
+                nó.nodeValue = s;
+            });
+        };
+
+        desenhar();
+        caixa._intervalo = setInterval(desenhar, 110);
+    };
+
+    const descifrar = caixa => {
+        const nos = registos.get(caixa);
+        pararCifra(caixa);
+        if (!nos || !nos.length) return;
+
+        const inicio = performance.now();
+        const duracao = 500;
+
+        const passo = agora => {
+            const t = Math.min(1, (agora - inicio) / duracao);
+            nos.forEach(({ nó, original }) => {
+                const revelados = Math.floor(original.length * t);
+                let s = '';
+                for (let i = 0; i < original.length; i++) {
+                    const c = original[i];
+                    s += (i < revelados || c === ' ' || c === '\n' || c === '\t') ? c : caracterAleatorio();
+                }
+                nó.nodeValue = s;
+            });
+            caixa._raf = t < 1 ? requestAnimationFrame(passo) : null;
+        };
+
+        caixa._raf = requestAnimationFrame(passo);
+    };
+
+    const activar = alvo => {
+        contentor.classList.add('encriptando');
+        caixas.forEach(caixa => {
+            const focado = caixa === alvo;
+            caixa.classList.toggle('enfocado', focado);
+            if (focado) descifrar(caixa);
+            else cifrar(caixa);
+        });
+    };
+
+    const desactivar = () => {
+        contentor.classList.remove('encriptando');
+        caixas.forEach(caixa => {
+            caixa.classList.remove('enfocado');
+            descifrar(caixa);
+        });
+    };
+
+    caixas.forEach(caixa => {
+        guardarTextos(caixa);
+        caixa.addEventListener('pointerenter', () => activar(caixa));
+        caixa.addEventListener('focusin', () => activar(caixa));
+    });
+
+    contentor.addEventListener('pointerleave', desactivar);
+    contentor.addEventListener('focusout', e => {
+        if (!contentor.contains(e.relatedTarget)) desactivar();
+    });
+})();
+
+// ===== 3. PILHA DE NOTIFICAÇÕES =====
+(() => {
+    const pilha = document.getElementById('notificacoes');
+    if (!pilha) return;
+
+    const botaoFechar = document.getElementById('pilha-fechar');
+    let vista = false;
+    try { vista = sessionStorage.getItem('notificacoes-vistas') === '1'; } catch (erro) { /* sem armazenamento */ }
+
+    const esconder = () => {
+        pilha.classList.add('oculta');
+        pilha.setAttribute('aria-hidden', 'true');
+        try { sessionStorage.setItem('notificacoes-vistas', '1'); } catch (erro) { /* sem armazenamento */ }
+    };
+
+    if (vista) {
+        pilha.classList.add('oculta');
+        pilha.setAttribute('aria-hidden', 'true');
+    } else {
+        window.setTimeout(esconder, 18000);
+    }
+
+    if (botaoFechar) botaoFechar.addEventListener('click', esconder);
+})();
+
+// ===== 4. CARREGAMENTO DO BOTÃO DO CURRÍCULO =====
+(() => {
+    const botao = document.querySelector('.btn-cv');
+    if (!botao) return;
+
+    const texto = botao.querySelector('.btn-texto');
+    const barra = botao.querySelector('.btn-progresso-barra');
+    const textoOriginal = texto ? texto.textContent : '';
+
+    botao.addEventListener('click', async e => {
+        e.preventDefault();
+        if (botao.classList.contains('a-carregar')) return;
+
+        const destino = botao.getAttribute('href');
+        botao.classList.add('a-carregar');
+        botao.setAttribute('aria-busy', 'true');
+        if (texto) texto.textContent = 'A preparar…';
+        if (barra) barra.style.width = '12%';
+
+        // abre já a janela (de forma síncrona) para não ser bloqueada pelos navegadores
+        const janela = window.open('about:blank', '_blank');
+        if (janela) { try { janela.opener = null; } catch (erro) { /* sem acesso */ } }
+
+        try {
+            const resposta = await fetch(destino, { cache: 'no-store' });
+            if (!resposta.ok) throw new Error('Falha ao descarregar');
+
+            if (barra) barra.style.width = '70%';
+            const blob = await resposta.blob();
+            if (barra) barra.style.width = '100%';
+
+            const url = URL.createObjectURL(blob);
+            if (janela) janela.location.href = url;
+            else window.open(url, '_blank');
+            window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+        } catch (erro) {
+            if (janela) janela.location.href = destino;
+            else window.open(destino, '_blank');
+        } finally {
+            window.setTimeout(() => {
+                botao.classList.remove('a-carregar');
+                botao.removeAttribute('aria-busy');
+                if (texto) texto.textContent = textoOriginal;
+                if (barra) barra.style.width = '0%';
+            }, 600);
+        }
+    });
+})();
+
+// ===== 5. CORAÇÕES DE LÍQUIDO NOS TRABALHOS =====
+(() => {
+    const CORACAO = 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+    const ONDA = 'M-6,8 q4.5,-4.5 9,0 t9,0 t9,0 t9,0 v32 h-45 z';
+
+    document.querySelectorAll('.trabalho-cartao').forEach((cartao, indice) => {
+        const figcaption = cartao.querySelector('figcaption');
+        if (!figcaption) return;
+
+        const titulo = (cartao.querySelector('h3') || {}).textContent || 'trabalho';
+        const id = 'curtida:' + titulo.trim().toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+
+        const ler = () => {
+            try { return parseInt(localStorage.getItem(id) || '0', 10) || 0; }
+            catch (erro) { return 0; }
+        };
+        const guardar = n => {
+            try { localStorage.setItem(id, String(n)); } catch (erro) { /* sem armazenamento */ }
+        };
+
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'coracao';
+        botao.setAttribute('aria-pressed', 'false');
+        botao.setAttribute('aria-label', 'Reagir com um coração ao trabalho ' + titulo.trim());
+        botao.innerHTML =
+            '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+            '<defs><clipPath id="liquido-' + indice + '" clipPathUnits="userSpaceOnUse">' +
+            '<path class="onda" d="' + ONDA + '"></path>' +
+            '</clipPath></defs>' +
+            '<path class="coracao-contorno" d="' + CORACAO + '"></path>' +
+            '<g clip-path="url(#liquido-' + indice + ')">' +
+            '<path class="coracao-cheio" d="' + CORACAO + '"></path>' +
+            '</g>' +
+            '</svg>' +
+            '<span class="coracao-contagem">0</span>';
+
+        const contagem = botao.querySelector('.coracao-contagem');
+        let activo = false;
+
+        const sincronizar = () => {
+            const total = ler();
+            contagem.textContent = total;
+            botao.classList.toggle('ativo', activo);
+            botao.setAttribute('aria-pressed', String(activo));
+        };
+
+        // estado guardado
+        try { activo = localStorage.getItem(id + ':activo') === '1'; } catch (erro) { /* sem armazenamento */ }
+        sincronizar();
+
+        const salpicar = () => {
+            const cores = ['#ff3b6b', '#ff7a9c', '#ffb3c6'];
+            for (let i = 0; i < 7; i++) {
+                const gota = document.createElement('span');
+                gota.className = 'gota';
+                const angulo = (-150 + Math.random() * 120) * Math.PI / 180;
+                const distancia = 24 + Math.random() * 24;
+                gota.style.setProperty('--dx', (Math.cos(angulo) * distancia).toFixed(1) + 'px');
+                gota.style.setProperty('--dy', (Math.sin(angulo) * distancia + 30).toFixed(1) + 'px');
+                gota.style.background = cores[i % cores.length];
+                gota.style.animationDelay = (Math.random() * 0.09).toFixed(3) + 's';
+                botao.appendChild(gota);
+                gota.addEventListener('animationend', () => gota.remove());
+            }
+        };
+
+        const pulsar = () => {
+            botao.classList.remove('pulsar');
+            void botao.offsetWidth; // reinicia a animação
+            botao.classList.add('pulsar');
+        };
+
+        botao.addEventListener('animationend', e => {
+            if (e.animationName === 'bater-coracao') botao.classList.remove('pulsar');
+        });
+
+        botao.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            activo = !activo;
+            const total = Math.max(0, ler() + (activo ? 1 : -1));
+            guardar(total);
+            try { localStorage.setItem(id + ':activo', activo ? '1' : '0'); } catch (erro) { /* sem armazenamento */ }
+            sincronizar();
+
+            if (activo) { pulsar(); salpicar(); }
+        });
+
+        // o Enter/Espaço no botão não deve abrir o lightbox do cartão
+        botao.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') e.stopPropagation();
+        });
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'reacao';
+        wrapper.appendChild(botao);
+        figcaption.appendChild(wrapper);
+    });
+})();
+
+// ===== 6. BRILHO ORGÂNICO QUE SEGUE O CURSOR =====
+(() => {
+    const alvos = document.querySelectorAll(
+        '.servicos-caixa, .trabalho-cartao, .video-cartao, .habilidades .container .bar'
+    );
+
+    alvos.forEach(alvo => {
+        alvo.addEventListener('pointermove', e => {
+            const r = alvo.getBoundingClientRect();
+            alvo.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+            alvo.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+        });
+    });
+})();
 
 console.log('🚀 Portfolio Mr Tendinho carregado com sucesso!');
 console.log('📅 ' + new Date().getFullYear());

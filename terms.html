@@ -188,9 +188,7 @@
             Mr Tendinho
         </a>
 
-        <i class="fas fa-bars" id="menu-icon"></i>
-
-        <nav class="navegador">
+        <nav class="navegador" id="navegador" aria-label="Navegação principal">
 
             <a href="index.html#casa"><i class="fas fa-home"></i> Início</a>
             <a href="index.html#servicos"><i class="fas fa-briefcase"></i> Serviços</a>
@@ -201,9 +199,20 @@
             <a href="index.html#sobre"><i class="fas fa-user"></i> Sobre</a>
             <a href="index.html#contacto"><i class="fas fa-envelope"></i> Contacto</a>
 
-            <img src="img/geral/summer.svg" width="30" height="30" id="icon" alt="Alternar tema claro e escuro">
-
         </nav>
+
+        <div class="header-acoes">
+
+            <img src="img/geral/summer.svg" width="30" height="30" id="icon"
+                alt="Alternar entre o tema claro e o tema escuro">
+
+            <button type="button" id="menu-icon" aria-label="Abrir o menu de navegação"
+                aria-expanded="false" aria-controls="navegador">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
+
     </header>
 
     <!-- CONTEÚDO LEGAL -->

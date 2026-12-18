@@ -26,6 +26,8 @@ picture {
 :root {
     --bg-color: #0a0a0a;
     --segundo-bg-color: #121212;
+    --cor-escura: #0a0a0a;
+    --cor-clara: #f8f6f0;
     --text-color: #ffffff;
     --main-color: #f28e03;
     --text-color1: #ffffff;
@@ -145,9 +147,9 @@ html::-webkit-scrollbar-thumb {
     left: 0;
     width: 100%;
     padding: 1.8rem 9%;
-    background: rgba(10, 10, 10, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(10, 10, 10, 0.62);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -157,7 +159,7 @@ html::-webkit-scrollbar-thumb {
 }
 
 .tema-branco .header {
-    background: rgba(248, 246, 240, 0.92);
+    background: rgba(248, 246, 240, 0.66);
 }
 
 .logo {
@@ -180,16 +182,33 @@ html::-webkit-scrollbar-thumb {
 }
 
 #menu-icon {
-    font-size: 3.2rem;
+    font-size: 3rem;
     color: var(--main-color);
     display: none;
     cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0.4rem 0.6rem;
+    line-height: 1;
+    border-radius: 0.8rem;
+    transition: 0.3s ease;
+}
+
+#menu-icon:hover {
+    color: var(--text-color);
+    background: rgba(242, 142, 3, 0.12);
+}
+
+#menu-icon:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 3px;
 }
 
 .navegador {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.2rem;
+    flex-wrap: nowrap;
 }
 
 .navegador a {
@@ -197,11 +216,13 @@ html::-webkit-scrollbar-thumb {
     color: var(--text-color1);
     font-weight: 500;
     transition: 0.3s ease;
-    padding: 0.8rem 1.6rem;
+    padding: 0.8rem 1.2rem;
     border-radius: 2rem;
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .navegador a i {
@@ -221,7 +242,7 @@ html::-webkit-scrollbar-thumb {
 
 #icon {
     cursor: pointer;
-    margin-left: 1rem;
+    margin-left: 0;
     transition: 0.3s ease;
     width: 30px;
     height: 30px;
@@ -1454,7 +1475,7 @@ span {
 }
 
 /* Menu compacto para caber os 8 links em ecrãs médios */
-@media (min-width: 996px) and (max-width: 1400px) {
+@media (min-width: 996px) and (max-width: 1560px) {
     .navegador {
         gap: 0.2rem;
     }
@@ -1499,9 +1520,9 @@ span {
     }
 
     #icon {
-        margin: 0.5rem 0;
-        width: 35px;
-        height: 35px;
+        margin: 0;
+        width: 34px;
+        height: 34px;
     }
 
     .casa {
@@ -1669,5 +1690,598 @@ span {
     .social-icon a {
         width: 3.8rem;
         height: 3.8rem;
+    }
+}
+
+/* =====================================================================
+   EFEITOS VISUAIS
+   ===================================================================== */
+
+/* ---------- Propriedades registadas: permitem transição do brilho ---------- */
+@property --gx {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: -999px;
+}
+
+@property --gy {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: -999px;
+}
+
+/* ---------- 1. Onda de tema (escuro <-> claro) ---------- */
+.tema-onda {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
+    will-change: clip-path;
+}
+
+.tema-onda.a-expandir {
+    animation: onda-tema 0.75s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes onda-tema {
+    to {
+        clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%));
+    }
+}
+
+/* ---------- 2. Cabeçalho: acções + modo recolhido ---------- */
+.header-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.header.nav-recolhida {
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+}
+
+/* Ao descer, todos os botões passam para um só ícone */
+.header.nav-recolhida #menu-icon {
+    display: block;
+    animation: menu-icon-entrar 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes menu-icon-entrar {
+    from {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.header.nav-recolhida .navegador {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(340px, 92vw);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+    padding: 1.4rem;
+    background: rgba(12, 12, 12, 0.88);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--border-color);
+    border-top: 2px solid var(--main-color);
+    border-radius: 0 0 1.8rem 1.8rem;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+    display: none;
+    transform-origin: top right;
+}
+
+.tema-branco .header.nav-recolhida .navegador {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.header.nav-recolhida .navegador.active {
+    display: flex;
+    animation: menu-abrir 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes menu-abrir {
+    from {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.header.nav-recolhida .navegador a {
+    justify-content: flex-start;
+    padding: 1.1rem 1.4rem;
+    font-size: 1.5rem;
+    border-radius: 1rem;
+}
+
+.header.nav-recolhida .navegador a:hover,
+.header.nav-recolhida .navegador a.active {
+    transform: translateX(6px);
+}
+
+/* ---------- 3. Brilho orgânico nos cartões ---------- */
+.servicos-caixa,
+.trabalho-cartao,
+.video-cartao,
+.habilidades .container .bar {
+    position: relative;
+    isolation: isolate;
+}
+
+.servicos-caixa::after,
+.trabalho-cartao::after,
+.video-cartao::after,
+.habilidades .container .bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    mix-blend-mode: screen;
+    background: radial-gradient(260px circle at var(--gx) var(--gy),
+            rgba(242, 142, 3, 0.45),
+            rgba(242, 142, 3, 0.14) 40%,
+            transparent 68%);
+    transition: --gx 0.45s ease, --gy 0.45s ease, opacity 0.45s ease;
+}
+
+.tema-branco .servicos-caixa::after,
+.tema-branco .trabalho-cartao::after,
+.tema-branco .video-cartao::after,
+.tema-branco .habilidades .container .bar::after {
+    mix-blend-mode: multiply;
+    background: radial-gradient(260px circle at var(--gx) var(--gy),
+            rgba(224, 124, 0, 0.24),
+            rgba(224, 124, 0, 0.08) 40%,
+            transparent 68%);
+}
+
+.servicos-caixa:hover::after,
+.servicos-caixa:focus-within::after,
+.trabalho-cartao:hover::after,
+.video-cartao:hover::after,
+.habilidades .container .bar:hover::after {
+    opacity: 1;
+}
+
+/* ---------- 4. Número que gira nos cartões de serviços ---------- */
+.servico-numero {
+    position: absolute;
+    top: 1.4rem;
+    right: 2.4rem;
+    z-index: 1;
+    font-size: 7rem;
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(242, 142, 3, 0.4);
+    pointer-events: none;
+    opacity: 0.5;
+    transition: opacity 0.4s ease, -webkit-text-stroke-color 0.4s ease;
+}
+
+.servicos-caixa:hover .servico-numero,
+.servicos-caixa.enfocado .servico-numero {
+    opacity: 1;
+    -webkit-text-stroke-color: rgba(242, 142, 3, 0.85);
+    animation: girar-numero 1s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+@keyframes girar-numero {
+    0% {
+        transform: rotate(0deg) scale(0.85);
+    }
+    55% {
+        transform: rotate(210deg) scale(1.14);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* ---------- 5. Encriptação dos restantes cartões de serviços ---------- */
+.servicos-caixa {
+    transition: opacity 0.4s ease, transform 0.4s ease,
+        border-color 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+}
+
+.servicos-container.encriptando .servicos-caixa:not(.enfocado) {
+    opacity: 0.62;
+    filter: saturate(0.35);
+}
+
+.servicos-container.encriptando .servicos-caixa:not(.enfocado) h3,
+.servicos-container.encriptando .servicos-caixa:not(.enfocado) p {
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 0.08em;
+    color: var(--main-color);
+}
+
+.servicos-container.encriptando .servicos-caixa:not(.enfocado) .servicos-icon {
+    opacity: 0.35;
+}
+
+.servicos-caixa.enfocado {
+    border-color: var(--main-color);
+    box-shadow: 0 18px 55px var(--shadow-color);
+    transform: translateY(-8px);
+}
+
+/* ---------- 6. Pilha de notificações ---------- */
+.pilha-notificacoes {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 900;
+    width: min(330px, calc(100vw - 3rem));
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 2.4rem;
+    transition: gap 0.4s ease;
+}
+
+.pilha-notificacoes:hover {
+    gap: 1rem;
+}
+
+.pilha-notificacoes.oculta {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    pointer-events: none;
+    transition: 0.4s ease;
+}
+
+.pilha-fechar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: rgba(18, 18, 18, 0.9);
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+}
+
+.tema-branco .pilha-fechar {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.pilha-fechar:hover {
+    background: var(--main-color);
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+.notificacao {
+    position: relative;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    padding: 1.3rem 1.4rem;
+    margin-top: -0.6rem;
+    background: rgba(16, 16, 16, 0.94);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--main-color);
+    border-radius: 1.4rem;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    transition: margin-top 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    animation: notif-entrar 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 0.2s + 1.4s);
+}
+
+.tema-branco .notificacao {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
+}
+
+.pilha-notificacoes:hover .notificacao {
+    margin-top: 0;
+    transform: translateX(-8px);
+}
+
+.pilha-notificacoes:hover .notificacao:nth-child(3) {
+    transform: translateX(-4px) rotate(-1deg);
+}
+
+.pilha-notificacoes:hover .notificacao:nth-child(4) {
+    transform: translateX(-12px) rotate(1deg);
+}
+
+@keyframes notif-entrar {
+    from {
+        opacity: 0;
+        transform: translateX(45px) scale(0.94);
+    }
+}
+
+.notificacao-icone {
+    flex: 0 0 auto;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #fff;
+}
+
+.notificacao-icone.disponivel {
+    background: linear-gradient(135deg, #f28e03, #ff5f1f);
+}
+
+.notificacao-icone.novo {
+    background: linear-gradient(135deg, #7c4dff, #448aff);
+}
+
+.notificacao-icone.resposta {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+}
+
+.notificacao-corpo strong {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.2rem;
+}
+
+.notificacao-corpo p {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    opacity: 0.75;
+    margin: 0;
+}
+
+.notificacao-corpo time {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--main-color);
+    margin-top: 0.5rem;
+    opacity: 0.9;
+}
+
+/* ---------- 7. Carregamento do botão do Currículo ---------- */
+.btn-cv {
+    position: relative;
+    overflow: hidden;
+    min-width: 176px;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.btn-cv .btn-spinner {
+    display: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar-spinner 0.7s linear infinite;
+}
+
+@keyframes girar-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.btn-cv.a-carregar {
+    pointer-events: none;
+    opacity: 0.9;
+    cursor: progress;
+}
+
+.btn-cv.a-carregar .btn-spinner {
+    display: inline-block;
+}
+
+.btn-cv.a-carregar .btn-icone {
+    display: none;
+}
+
+.btn-cv .btn-progresso {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(242, 142, 3, 0.25);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: -1;
+}
+
+.btn-cv.a-carregar .btn-progresso {
+    opacity: 1;
+}
+
+.btn-cv .btn-progresso-barra {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--main-color);
+    transition: width 0.35s ease;
+}
+
+/* ---------- 8. Coração de líquido (reações nos trabalhos ---------- */
+.reacao {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.coracao {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: none;
+    border: 0;
+    padding: 0.3rem 0.5rem;
+    color: var(--text-color);
+    opacity: 0.78;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.coracao:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.coracao:active {
+    transform: scale(0.92);
+}
+
+.coracao:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 3px;
+    border-radius: 0.6rem;
+}
+
+.coracao svg {
+    width: 26px;
+    height: 26px;
+    overflow: visible;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.coracao-contorno {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+}
+
+.coracao-cheio {
+    fill: #ff3b6b;
+    stroke: #ff3b6b;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+}
+
+/* Onda que sobe: dá o efeito de líquido a encher o coração */
+.onda {
+    transform: translateY(24px);
+    transition: transform 0.8s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+
+.coracao.ativo .onda {
+    transform: translateY(-10px);
+}
+
+.coracao.ativo {
+    color: #ff3b6b;
+    opacity: 1;
+}
+
+.coracao-contagem {
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    min-width: 1.4ch;
+    text-align: left;
+}
+
+.coracao.pulsar svg {
+    animation: bater-coracao 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes bater-coracao {
+    0% {
+        transform: scale(1);
+    }
+    35% {
+        transform: scale(1.35);
+    }
+    65% {
+        transform: scale(0.92);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Gotas que saltam para fora (salpicos de líquido) */
+.gota {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff3b6b;
+    pointer-events: none;
+    animation: salpico 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes salpico {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.25);
+        opacity: 0;
+    }
+}
+
+/* ---------- 9. Responsividade dos novos efeitos ---------- */
+@media (max-width: 995px) {
+    .header.nav-recolhida .navegador {
+        width: min(340px, 92vw);
+    }
+}
+
+@media (max-width: 600px) {
+    .pilha-notificacoes {
+        right: 1rem;
+        bottom: 1rem;
+        width: calc(100vw - 2rem);
+    }
+
+    .servico-numero {
+        font-size: 5rem;
+        top: 1rem;
+        right: 1.6rem;
+    }
+
+    .coracao svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .btn-cv {
+        min-width: 150px;
     }
 }

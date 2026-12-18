@@ -177,9 +177,7 @@
              Mr Tendinho
         </a>
 
-        <i class="fas fa-bars" id="menu-icon"></i>
-
-        <nav class="navegador">
+        <nav class="navegador" id="navegador" aria-label="Navegação principal">
 
             <a href="#casa"><i class="fas fa-home"></i> Início</a>
             <a href="#servicos"><i class="fas fa-briefcase"></i> Serviços</a>
@@ -190,9 +188,20 @@
             <a href="#sobre"><i class="fas fa-user"></i> Sobre</a>
             <a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a>
 
-            <img src="img/geral/summer.svg" width="30" height="30" id="icon" alt="Tema">
-
         </nav>
+
+        <div class="header-acoes">
+
+            <img src="img/geral/summer.svg" width="30" height="30" id="icon"
+                alt="Alternar entre o tema claro e o tema escuro">
+
+            <button type="button" id="menu-icon" aria-label="Abrir o menu de navegação"
+                aria-expanded="false" aria-controls="navegador">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
+
     </header>
 
     <!-- SECÇÃO INÍCIO / APRESENTAÇÃO -->
@@ -249,8 +258,12 @@
 
             </div>
 
-            <a href="cv/Meu%20CV%20MRT%202026.pdf" class="btn" target="_blank" rel="noopener" aria-label="Abrir o Currículo em PDF">
-                <i class="fas fa-file-pdf"></i> Currículo
+            <a href="cv/Meu%20CV%20MRT%202026.pdf" class="btn btn-cv" target="_blank" rel="noopener"
+                aria-label="Abrir o Currículo em PDF">
+                <i class="fas fa-file-pdf btn-icone" aria-hidden="true"></i>
+                <span class="btn-texto">Currículo</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-progresso" aria-hidden="true"><span class="btn-progresso-barra"></span></span>
             </a>
 
         </div>
@@ -267,6 +280,7 @@
         <div class="servicos-container reveal">
 
             <div class="servicos-caixa">
+                <span class="servico-numero" aria-hidden="true">01</span>
                 <div class="servicos-info">
                     <div class="servicos-icon"><i class="fas fa-paint-brush"></i></div>
                     <h3>Designer Gráfico</h3>
@@ -282,6 +296,7 @@
             </div>
 
             <div class="servicos-caixa">
+                <span class="servico-numero" aria-hidden="true">02</span>
                 <div class="servicos-info">
                     <div class="servicos-icon"><i class="fas fa-code"></i></div>
                     <h3>Designer Web</h3>
@@ -297,6 +312,7 @@
             </div>
 
             <div class="servicos-caixa">
+                <span class="servico-numero" aria-hidden="true">03</span>
                 <div class="servicos-info">
                     <div class="servicos-icon"><i class="fas fa-film"></i></div>
                     <h3>Editor de Vídeo</h3>
@@ -312,6 +328,7 @@
             </div>
 
             <div class="servicos-caixa">
+                <span class="servico-numero" aria-hidden="true">04</span>
                 <div class="servicos-info">
                     <div class="servicos-icon"><i class="fas fa-draw-polygon"></i></div>
                     <h3>Ilustrador</h3>
@@ -925,6 +942,42 @@
         </div>
 
     </footer>
+
+    <!-- PILHA DE NOTIFICAÇÕES -->
+    <div class="pilha-notificacoes" id="notificacoes" role="status" aria-live="polite" aria-label="Notificações">
+
+        <button type="button" class="pilha-fechar" id="pilha-fechar" aria-label="Fechar notificações">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+
+        <article class="notificacao" data-notificacao style="--i: 0">
+            <span class="notificacao-icone disponivel"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+            <div class="notificacao-corpo">
+                <strong>Disponível para trabalhos</strong>
+                <p>Aceito projetos freelance de design e vídeo.</p>
+                <time>agora</time>
+            </div>
+        </article>
+
+        <article class="notificacao" data-notificacao style="--i: 1">
+            <span class="notificacao-icone novo"><i class="fas fa-palette" aria-hidden="true"></i></span>
+            <div class="notificacao-corpo">
+                <strong>Novo trabalho publicado</strong>
+                <p>Ilustração MRT entrou na galeria.</p>
+                <time>há 2 min</time>
+            </div>
+        </article>
+
+        <article class="notificacao" data-notificacao style="--i: 2">
+            <span class="notificacao-icone resposta"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+            <div class="notificacao-corpo">
+                <strong>Resposta rápida</strong>
+                <p>Orçamentos por WhatsApp em menos de 24h.</p>
+                <time>há 5 min</time>
+            </div>
+        </article>
+
+    </div>
 
     <!-- LIGHTBOX: AMPLIAR IMAGENS E VÍDEOS -->
     <div class="lightbox" id="lightbox" aria-hidden="true">
