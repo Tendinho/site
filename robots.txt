@@ -1,4 +1,4 @@
-# robots.txt — Portfolio Mr Tendinho
+# robots.txt - Portfolio Mr Tendinho
 # https://tendinho.github.io/
 
 User-agent: *
