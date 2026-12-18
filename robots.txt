@@ -1,0 +1,31 @@
+# robots.txt — Portfolio Mr Tendinho
+# https://tendinho.github.io/
+
+User-agent: *
+Allow: /
+Disallow: /*.json$
+Disallow: /*.log$
+Disallow: /cgi-bin/
+
+# Bots de SEO agressivos
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+# Motores de IA — permitir a leitura do portfólio
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Sitemap
+Sitemap: https://tendinho.github.io/sitemap.xml

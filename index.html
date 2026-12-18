@@ -1,18 +1,150 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-AO">
 
 <head>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de Mr Tendinho - Designer Gráfico, Designer Web, Editor de Vídeo e Ilustrador">
 
-    <title>Mr Tendinho - Portfolio</title>
+    <!-- ===== SEO ===== -->
+    <title>Mr Tendinho | Designer Gráfico, Web, Vídeo e Ilustração em Angola</title>
+    <meta name="description"
+        content="Portfólio de Mr Tendinho, criativo em Angola: design gráfico, design web, edição de vídeo e ilustração. Veja os trabalhos, serviços e peça um orçamento.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="Mr Tendinho">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="canonical" href="https://tendinho.github.io/">
 
-    <!-- Font Awesome 6 (ícones modernos) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- ===== Partilha em redes sociais ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mr Tendinho">
+    <meta property="og:locale" content="pt_AO">
+    <meta property="og:title" content="Mr Tendinho | Designer Gráfico, Web, Vídeo e Ilustração">
+    <meta property="og:description"
+        content="Portfólio de Mr Tendinho, criativo em Angola: design gráfico, design web, edição de vídeo e ilustração.">
+    <meta property="og:url" content="https://tendinho.github.io/">
+    <meta property="og:image" content="https://tendinho.github.io/img/geral/share-1200x630.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mr Tendinho — Portfólio Criativo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mr Tendinho | Designer Gráfico, Web, Vídeo e Ilustração">
+    <meta name="twitter:description"
+        content="Portfólio de Mr Tendinho, criativo em Angola: design gráfico, design web, edição de vídeo e ilustração.">
+    <meta name="twitter:image" content="https://tendinho.github.io/img/geral/share-1200x630.jpg">
+
+    <!-- ===== Favicon ===== -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/geral/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- ===== Performance: preconnect e carregamento assíncrono de CSS externo ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    </noscript>
+
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </noscript>
+
+    <!-- ===== LCP: pré-carregar a imagem de apresentação ===== -->
+    <link rel="preload" as="image" type="image/webp" href="img/geral/capa-africa.webp" fetchpriority="high">
 
     <link rel="stylesheet" href="css/estilo.css">
+
+    <!-- ===== Dados estruturados ===== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://tendinho.github.io/#pessoa",
+                "name": "Mr Tendinho",
+                "alternateName": "Guilherme Tendinho",
+                "url": "https://tendinho.github.io/",
+                "image": "https://tendinho.github.io/img/geral/capa-africa.webp",
+                "jobTitle": ["Designer Gráfico", "Designer Web", "Editor de Vídeo", "Ilustrador"],
+                "description": "Criativo angolano com experiência em design gráfico, design web, edição de vídeo e ilustração.",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "AO",
+                    "addressLocality": "Luanda"
+                },
+                "knowsLanguage": ["pt", "en"],
+                "sameAs": [
+                    "https://www.instagram.com/mr_tendinho/",
+                    "https://www.youtube.com/channel/UCvl_Izy2XEdECkYYiUVGp_g",
+                    "https://www.facebook.com/profile.php?id=100077992772635",
+                    "https://www.linkedin.com/in/mr-tendinho-7762a3243/",
+                    "https://github.com/mr-tendinho"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://tendinho.github.io/#website",
+                "url": "https://tendinho.github.io/",
+                "name": "Mr Tendinho — Portfólio",
+                "inLanguage": "pt-AO",
+                "publisher": { "@id": "https://tendinho.github.io/#pessoa" }
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "https://tendinho.github.io/#pagina",
+                "url": "https://tendinho.github.io/",
+                "name": "Mr Tendinho | Designer Gráfico, Web, Vídeo e Ilustração em Angola",
+                "isPartOf": { "@id": "https://tendinho.github.io/#website" },
+                "mainEntity": { "@id": "https://tendinho.github.io/#pessoa" }
+            },
+            {
+                "@type": "ItemList",
+                "name": "Serviços de Mr Tendinho",
+                "itemListElement": [
+                    {
+                        "@type": "Service",
+                        "position": 1,
+                        "name": "Design Gráfico",
+                        "description": "Logótipos, flyers, banners, folders, cartões de visita, convites e currículos.",
+                        "provider": { "@id": "https://tendinho.github.io/#pessoa" }
+                    },
+                    {
+                        "@type": "Service",
+                        "position": 2,
+                        "name": "Design Web",
+                        "description": "Sites responsivos e interfaces modernas em HTML5, CSS3 e JavaScript.",
+                        "provider": { "@id": "https://tendinho.github.io/#pessoa" }
+                    },
+                    {
+                        "@type": "Service",
+                        "position": 3,
+                        "name": "Edição de Vídeo",
+                        "description": "Edição, efeitos visuais e pós-produção para redes sociais e eventos.",
+                        "provider": { "@id": "https://tendinho.github.io/#pessoa" }
+                    },
+                    {
+                        "@type": "Service",
+                        "position": 4,
+                        "name": "Ilustração",
+                        "description": "Ilustração digital em estilos cartoon, anime, realista e editorial.",
+                        "provider": { "@id": "https://tendinho.github.io/#pessoa" }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
 
 </head>
 
@@ -21,13 +153,14 @@
     <!-- VINHETA / INTRODUÇÃO -->
     <section class="vinheta">
 
-        <video src="video/Vinheta.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <video src="video/Vinheta.mp4" autoplay muted loop playsinline preload="metadata" fetchpriority="high"
+            aria-hidden="true" tabindex="-1"></video>
 
         <div class="vinheta-content reveal">
 
-            <h1>
+            <p class="vinheta-titulo">
                 Bem-vindo ao meu <span>Portfolio</span>
-            </h1>
+            </p>
 
             <a href="#casa" class="btn">
                 Explorar <i class="fas fa-arrow-right"></i>
@@ -40,7 +173,7 @@
     <!-- CABEÇALHO / NAVEGAÇÃO -->
     <header class="header">
 
-        <a href="#" class="logo">
+        <a href="#casa" class="logo">
              Mr Tendinho
         </a>
 
@@ -67,7 +200,11 @@
 
         <div class="casa-img">
 
-            <img src="img/geral/capa-africa.jpg" width="400" height="400" alt="Mr Tendinho">
+            <picture>
+                <source srcset="img/geral/capa-africa.webp" type="image/webp">
+                <img src="img/geral/capa-africa.jpg" width="400" height="400" fetchpriority="high" decoding="async"
+                    alt="Retrato de Mr Tendinho, designer gráfico e ilustrador">
+            </picture>
 
         </div>
 
@@ -90,23 +227,23 @@
 
             <div class="social-icon">
 
-                <a href="https://www.instagram.com/mr_tendinho/" target="_blank" aria-label="Instagram">
+                <a href="https://www.instagram.com/mr_tendinho/" target="_blank" aria-label="Instagram" rel="noopener noreferrer">
                     <img src="img/redes/instagram.png" width="28" height="28" alt="Instagram">
                 </a>
 
-                <a href="https://www.youtube.com/channel/UCvl_Izy2XEdECkYYiUVGp_g" target="_blank" aria-label="YouTube">
+                <a href="https://www.youtube.com/channel/UCvl_Izy2XEdECkYYiUVGp_g" target="_blank" aria-label="YouTube" rel="noopener noreferrer">
                     <img src="img/redes/youtube.png" width="28" height="28" alt="YouTube">
                 </a>
 
-                <a href="https://www.facebook.com/profile.php?id=100077992772635" target="_blank" aria-label="Facebook">
+                <a href="https://www.facebook.com/profile.php?id=100077992772635" target="_blank" aria-label="Facebook" rel="noopener noreferrer">
                     <img src="img/redes/facebook.png" width="28" height="28" alt="Facebook">
                 </a>
 
-                <a href="https://www.linkedin.com/in/mr-tendinho-7762a3243/" target="_blank" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/in/mr-tendinho-7762a3243/" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer">
                     <img src="img/redes/linkedin_circled.svg" width="28" height="28" alt="LinkedIn">
                 </a>
 
-                <a href="https://github.com/mr-tendinho" target="_blank" aria-label="GitHub">
+                <a href="https://github.com/mr-tendinho" target="_blank" aria-label="GitHub" rel="noopener noreferrer">
                     <i class="fab fa-github"></i>
                 </a>
 
@@ -132,7 +269,7 @@
             <div class="servicos-caixa">
                 <div class="servicos-info">
                     <div class="servicos-icon"><i class="fas fa-paint-brush"></i></div>
-                    <h4>Designer Gráfico</h4>
+                    <h3>Designer Gráfico</h3>
                     <p>
                         Designer Gráfico de nível avançado com vários anos de experiência.
                         Especializado na criação de Logotipos, Flyers, Banners, Folders,
@@ -147,7 +284,7 @@
             <div class="servicos-caixa">
                 <div class="servicos-info">
                     <div class="servicos-icon"><i class="fas fa-code"></i></div>
-                    <h4>Designer Web</h4>
+                    <h3>Designer Web</h3>
                     <p>
                         Designer Web de nível intermédio com experiência em criação de sites
                         responsivos e interfaces modernas. Domínio em HTML5, CSS3, JavaScript
@@ -162,7 +299,7 @@
             <div class="servicos-caixa">
                 <div class="servicos-info">
                     <div class="servicos-icon"><i class="fas fa-film"></i></div>
-                    <h4>Editor de Vídeo</h4>
+                    <h3>Editor de Vídeo</h3>
                     <p>
                         Editor de Vídeo de nível intermédio com experiência em edição,
                         efeitos visuais e pós-produção. Criação de conteúdos para redes
@@ -177,7 +314,7 @@
             <div class="servicos-caixa">
                 <div class="servicos-info">
                     <div class="servicos-icon"><i class="fas fa-draw-polygon"></i></div>
-                    <h4>Ilustrador</h4>
+                    <h3>Ilustrador</h3>
                     <p>
                         Ilustrador de nível avançado com especialização em estilos variados:
                         Cartoon, Anime, Realista e Ilustração Digital. Criação de artes
@@ -211,7 +348,10 @@
                      coloca a imagem em img/Galeria/ e altera o src, o alt, o titulo e a categoria -->
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/AutoCulpa-capa.png" alt="Auto-Culpa - Design Gráfico" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/AutoCulpa-capa.webp" type="image/webp">
+                            <img src="img/Galeria/AutoCulpa-capa.png" alt="Auto-Culpa - Design Gráfico" width="1080" height="1920" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Design Gráfico</span>
                     </div>
                     <figcaption>
@@ -222,7 +362,10 @@
 
                 <figure class="trabalho-cartao centro" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/Capa%20Superman%202025.png" alt="Superman 2025 - Design Gráfico" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/Capa%20Superman%202025.webp" type="image/webp">
+                            <img src="img/Galeria/Capa%20Superman%202025.png" alt="Superman 2025 - Design Gráfico" width="1080" height="1440" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Design Gráfico</span>
                     </div>
                     <figcaption>
@@ -233,7 +376,10 @@
 
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/Capa-Homem-Aranha.png" alt="Homem-Aranha - Ilustração Digital" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/Capa-Homem-Aranha.webp" type="image/webp">
+                            <img src="img/Galeria/Capa-Homem-Aranha.png" alt="Homem-Aranha - Ilustração Digital" width="1080" height="1350" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
                     </div>
                     <figcaption>
@@ -244,7 +390,10 @@
 
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/Cara-de-Barro-capa-2k26.jpg" alt="Cara de Barro - Design Gráfico" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/Cara-de-Barro-capa-2k26.webp" type="image/webp">
+                            <img src="img/Galeria/Cara-de-Barro-capa-2k26.jpg" alt="Cara de Barro - Design Gráfico" width="1080" height="1350" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Design Gráfico</span>
                     </div>
                     <figcaption>
@@ -255,7 +404,10 @@
 
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/Doomsday-Capa-MRT.png" alt="Doomsday - Ilustração Digital" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/Doomsday-Capa-MRT.webp" type="image/webp">
+                            <img src="img/Galeria/Doomsday-Capa-MRT.png" alt="Doomsday - Ilustração Digital" width="1856" height="2320" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
                     </div>
                     <figcaption>
@@ -266,7 +418,10 @@
 
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/GTA-6-Capa-Africa.png" alt="GTA 6 - África - Ilustração Digital" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/GTA-6-Capa-Africa.webp" type="image/webp">
+                            <img src="img/Galeria/GTA-6-Capa-Africa.png" alt="GTA 6 - África - Ilustração Digital" width="1080" height="1350" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
                     </div>
                     <figcaption>
@@ -277,7 +432,10 @@
 
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/Ilustracao%20MRT.jpg" alt="Ilustração MRT - Ilustração Digital" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/Ilustracao%20MRT.webp" type="image/webp">
+                            <img src="img/Galeria/Ilustracao%20MRT.jpg" alt="Ilustração MRT - Ilustração Digital" width="3456" height="5184" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
                     </div>
                     <figcaption>
@@ -288,7 +446,10 @@
 
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/MRT-Pantera.png" alt="Pantera - Ilustração Digital" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/MRT-Pantera.webp" type="image/webp">
+                            <img src="img/Galeria/MRT-Pantera.png" alt="Pantera - Ilustração Digital" width="1080" height="1440" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
                     </div>
                     <figcaption>
@@ -299,7 +460,10 @@
 
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/Trek-to-Yomi-Mr-Tendinho.png" alt="Trek to Yomi - Ilustração Digital" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/Trek-to-Yomi-Mr-Tendinho.webp" type="image/webp">
+                            <img src="img/Galeria/Trek-to-Yomi-Mr-Tendinho.png" alt="Trek to Yomi - Ilustração Digital" width="1440" height="1800" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
                     </div>
                     <figcaption>
@@ -310,7 +474,10 @@
 
                 <figure class="trabalho-cartao" role="button" tabindex="0">
                     <div class="trabalho-img">
-                        <img src="img/Galeria/Yri-Solo.jpg" alt="Yri Solo - Ilustração Digital" loading="lazy" decoding="async">
+                        <picture>
+                            <source srcset="img/Galeria/Yri-Solo.webp" type="image/webp">
+                            <img src="img/Galeria/Yri-Solo.jpg" alt="Yri Solo - Ilustração Digital" width="900" height="1600" loading="lazy" decoding="async">
+                        </picture>
                         <span class="trabalho-categoria"><i class="fas fa-paint-brush"></i> Ilustração Digital</span>
                     </div>
                     <figcaption>
@@ -355,7 +522,10 @@
 
                 <div class="bar">
                     <div class="info">
-                        <img src="img/habilidades/after-effects.png" width="40" height="40" alt="After Effects">
+                        <picture>
+                            <source srcset="img/habilidades/after-effects.webp" type="image/webp">
+                            <img src="img/habilidades/after-effects.png" width="40" height="40" loading="lazy" decoding="async" alt="Ícone do Adobe After Effects">
+                        </picture>
                         <span>After Effects</span>
                     </div>
                 </div>
@@ -411,7 +581,10 @@
 
                 <div class="bar">
                     <div class="info">
-                        <img src="img/habilidades/paint-tool-sai.png" width="40" height="40" alt="PaintTool SAI">
+                        <picture>
+                            <source srcset="img/habilidades/paint-tool-sai.webp" type="image/webp">
+                            <img src="img/habilidades/paint-tool-sai.png" width="40" height="40" loading="lazy" decoding="async" alt="Ícone do PaintTool SAI">
+                        </picture>
                         <span>PaintTool SAI</span>
                     </div>
                 </div>
@@ -425,7 +598,10 @@
 
                 <div class="bar">
                     <div class="info">
-                        <img src="img/habilidades/virtual-dj.png" width="40" height="40" alt="Virtual DJ">
+                        <picture>
+                            <source srcset="img/habilidades/virtual-dj.webp" type="image/webp">
+                            <img src="img/habilidades/virtual-dj.png" width="40" height="40" loading="lazy" decoding="async" alt="Ícone do Virtual DJ">
+                        </picture>
                         <span>Virtual DJ</span>
                     </div>
                 </div>
@@ -545,7 +721,7 @@
             <div class="container direito">
                 <div class="content">
                     <div class="tag">
-                        <h2><i class="fas fa-university"></i> Universidade</h2>
+                        <h3><i class="fas fa-university"></i> Universidade</h3>
                     </div>
                     <div class="decs">
                         <p>
@@ -562,7 +738,7 @@
             <div class="container esquerda">
                 <div class="content">
                     <div class="tag">
-                        <h2><i class="fas fa-school"></i> II Ciclo</h2>
+                        <h3><i class="fas fa-school"></i> II Ciclo</h3>
                     </div>
                     <div class="decs">
                         <p>
@@ -578,7 +754,7 @@
             <div class="container direito">
                 <div class="content">
                     <div class="tag">
-                        <h2><i class="fas fa-book"></i> I Ciclo</h2>
+                        <h3><i class="fas fa-book"></i> I Ciclo</h3>
                     </div>
                     <div class="decs">
                         <p>
@@ -594,7 +770,7 @@
             <div class="container esquerda">
                 <div class="content">
                     <div class="tag">
-                        <h2><i class="fas fa-child"></i> Ensino de Base</h2>
+                        <h3><i class="fas fa-child"></i> Ensino de Base</h3>
                     </div>
                     <div class="decs">
                         <p>
@@ -682,7 +858,7 @@
 
                 <a href="https://api.whatsapp.com/send?phone=244951633727&text=Olá%20Mr%20Tendinho%2C%20vim%20pelo%20seu%20portfólio%20e%20gostaria%20de%20solicitar%20os%20seus%20serviços." 
                    target="_blank" 
-                   class="btn whatsapp-btn">
+                   class="btn whatsapp-btn" rel="noopener noreferrer">
                     <img src="img/redes/whatsapp.png" width="24" height="24" alt="WhatsApp">
                     WhatsApp
                 </a>
@@ -702,34 +878,47 @@
     <footer class="footer">
         <div class="social">
 
-            <a href="https://www.instagram.com/mr_tendinho/" target="_blank" aria-label="Instagram">
+            <a href="https://www.instagram.com/mr_tendinho/" target="_blank" aria-label="Instagram" rel="noopener noreferrer">
                 <img src="img/redes/instagram-circle.png" width="40" height="40" alt="Instagram">
             </a>
 
-            <a href="https://www.facebook.com/profile.php?id=100077992772635" target="_blank" aria-label="Facebook">
+            <a href="https://www.facebook.com/profile.php?id=100077992772635" target="_blank" aria-label="Facebook" rel="noopener noreferrer">
                 <img src="img/redes/facebook-circle.png" width="40" height="40" alt="Facebook">
             </a>
 
             <a href="https://api.whatsapp.com/send?phone=244951633727&text=Olá%20Mr%20Tendinho%2C%20vim%20pelo%20seu%20portfólio%20e%20gostaria%20de%20solicitar%20os%20seus%20serviços." 
                target="_blank" 
-               aria-label="WhatsApp">
+               aria-label="WhatsApp" rel="noopener noreferrer">
                 <img src="img/redes/whatsapp.png" width="40" height="40" alt="WhatsApp">
             </a>
 
-            <a href="https://t.me/+anvjdJXV6wxlMGM0" target="_blank" aria-label="Telegram">
+            <a href="https://t.me/+anvjdJXV6wxlMGM0" target="_blank" aria-label="Telegram" rel="noopener noreferrer">
                 <img src="img/redes/telegram_app.svg" width="40" height="40" alt="Telegram">
             </a>
 
-            <a href="https://github.com/mr-tendinho" target="_blank" aria-label="GitHub">
+            <a href="https://github.com/mr-tendinho" target="_blank" aria-label="GitHub" rel="noopener noreferrer">
                 <i class="fab fa-github"></i>
             </a>
 
         </div>
 
         <div class="footer-info">
+
+            <nav class="footer-links" aria-label="Ligações do rodapé">
+                <a href="#casa">Início</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#trabalhos">Trabalhos</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#videos">Vídeos</a>
+                <a href="#educacao">Educação</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contacto">Contacto</a>
+                <a href="terms.html">Termos de Uso</a>
+            </nav>
+
             <address>
                 <blockquote>
-                    <img src="img/geral/walking.gif" width="30" height="30" alt="Walking">
+                    <img src="img/geral/walking.gif" width="30" height="30" alt="Animação decorativa do rodapé">
                     &copy; 2026 Mr Tendinho - Todos os direitos reservados
                 </blockquote>
             </address>
